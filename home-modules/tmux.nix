@@ -23,6 +23,10 @@
     'if-shell -t= "#{?alternate_on,true,false} || echo \"#{tmux_commands_with_legacy_scroll}\" | grep -q \"#{pane_current_command}\"" \
       "send -t= Down Down Down" "send -Mt="'
 
+      # split to current dir
+      bind C-% split -c "#{pane_current_path}"
+      bind 'C-"' split -h -c "#{pane_current_path}"
+
       # no holes in window count
       set -g renumber-windows on
       # keep first window at left hand

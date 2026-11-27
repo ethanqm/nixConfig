@@ -24,7 +24,10 @@
 
       ## pdf
       kdePackages.okular
-      
+
+      # math
+      qalculate-gtk
+       
       # font display
       font-manager
   ]);

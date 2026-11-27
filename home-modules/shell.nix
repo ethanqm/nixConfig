@@ -74,6 +74,11 @@ PROMPT_COMMAND=exitprompt
       }
 
       eval "$(fzf --bash)"
+
+    # lichii preserve built shaders
+    export __GL_SHADER_DISK_CACHE=1
+    export __GL_SHADER_DISK_CACHE_SIZE=10737418240
+    export __GL_SHADER_DISK_CACHE_PATH="$HOME/.cache/nvidia/GLCache"
     '';
   };
 }

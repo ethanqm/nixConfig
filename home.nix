@@ -11,6 +11,7 @@
     ./home-modules/git.nix
     ./home-modules/kitty.nix
     ./home-modules/shell.nix
+    ./home-modules/scripts.nix
     ./home-modules/yt.nix
   ];
   #SUPERFAKEEDITTOFIXSHIT
