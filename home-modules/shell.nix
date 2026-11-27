@@ -33,6 +33,7 @@ let
     "expand_aliases"
     "histappend"
   ];
+  scriptsDir = ./scripts;
 in
 {
   programs.bash = {
@@ -75,6 +76,8 @@ PROMPT_COMMAND=exitprompt
 
       eval "$(fzf --bash)"
 
+    source ${scriptsDir}/*.sh
+    
     # lichii preserve built shaders
     export __GL_SHADER_DISK_CACHE=1
     export __GL_SHADER_DISK_CACHE_SIZE=10737418240

@@ -13,7 +13,8 @@ function at ()
 
   local step=1
   for func in "$@"; do
-    echo "STEP $step $func" # debug
+    #echo "STEP $step $func" # debug
+
     $func $target 
     local err=$?
     if [[ err -gt 0 ]]; then
