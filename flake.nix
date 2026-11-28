@@ -2,14 +2,14 @@
   description = "A very basic flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
+    unstable-pkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    stable-pkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
     stylix = {
-      url = "github:nix-community/stylix";
+      url = "github:nix-community/stylix/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-index-database = {
@@ -23,7 +23,7 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, stable-pkgs, stylix, nix-on-droid, nix-index-database, ... }@inputs:
+  outputs = { nixpkgs, home-manager, unstable-pkgs, stylix, nix-on-droid, nix-index-database, ... }@inputs:
   let
     system = "x86_64-linux";
     pkgs = import nixpkgs {
@@ -32,7 +32,7 @@
         allowUnfree = true;
       };
     };
-    stable = import stable-pkgs {
+    unstable = import unstable-pkgs {
       inherit system;
       config.allowUnfree = true;
     };
@@ -40,7 +40,7 @@
   {
     nixosConfigurations = {
       lapnix = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs system stable;};
+        specialArgs = { inherit inputs system unstable;};
         modules = [ 
           ./nixos/configuration.nix
           ./nixos/lapnix-hardware-configuration.nix
@@ -61,12 +61,13 @@
         ];
       };
       mori = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit inputs system stable; };
+        specialArgs = { inherit inputs system unstable; };
         modules = [ 
           ./nixos/configuration.nix
           ./nixos/mori-hardware-configuration.nix
-          stylix.nixosModules.stylix
-          ./stylix.nix
+          # stylix cooked on unstable and stable 
+          #stylix.nixosModules.stylix
+          #./stylix.nix
           ./programs/CLIminimal.nix
           ./programs/GUIminimal.nix
           ./programs/desktopWeb.nix
@@ -87,7 +88,7 @@
 
     nixOnDroidConfigurations.default = nix-on-droid.lib.nixOnDroidConfiguration {
       pkgs = import nixpkgs { system = "aarch64-linux"; };
-      specialArgs = { inherit inputs system stable; };
+      specialArgs = { inherit inputs system unstable; };
       modules = [ 
         ./stylix.nix
         ./programs/CLIminimal.nix

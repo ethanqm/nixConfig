@@ -5,7 +5,8 @@
       wget # download from url
       axel # parallel downloader
       git gh glab git-credential-oauth # source control
-      radicle-node radicle-desktop # p2p source control
+      # marked insecure - kinda valid points
+      #radicle-node radicle-desktop # p2p source control
       bash-completion # tab-completion upgrade (?)
       tldr # more mansplaining please
 

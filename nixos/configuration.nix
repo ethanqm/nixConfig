@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ lib, config, pkgs, inputs, stable, ... }:
+{ lib, config, pkgs, inputs, unstable, ... }:
 
 {
   imports =
@@ -65,11 +65,11 @@
         services.xserver.enable = true;
 
 # Enable the XFCE Desktop Environment.
-        services.xserver.displayManager.lightdm.enable = true;
-        services.xserver.desktopManager.xfce.enable = true;
+        #services.xserver.displayManager.lightdm.enable = true; # brokey? 2026-11-28
+#        services.xserver.desktopManager.xfce.enable = true;
 
 # Enable KDE
-#services.displayManager.sddm.enable = true;
+services.displayManager.sddm.enable = true;
         services.desktopManager.plasma6 = {
           enable = true;
           enableQt5Integration = true;
@@ -193,12 +193,15 @@
 
 #compute
             boinc
+            godot
 
+            # stylix brokey? 2026-11-28 20:55:49
+            regreet # fixy?
             ])
-            ++
-            (with stable; [
-             godot
-            ]);
+#            ++
+#            (with unstable; [ 
+#            ])
+            ;
 
         environment.pathsToLink = [ "/share/bash-completion" ];
         environment.sessionVariables = {
@@ -224,7 +227,7 @@
 
         services.mullvad-vpn = {
           enable = true;
-	  gui.enable = true;
+	        #gui.enable = true;
         };
         programs.hyprland = {
           enable = true;

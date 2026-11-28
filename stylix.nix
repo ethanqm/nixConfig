@@ -4,6 +4,7 @@
     enable = true;
     # KDE support limited, ignoring
     targets.qt.enable = false;
+    targets.regreet.enable = false;
     # wallpaper
     image = ./home-modules/wallpapers/creatiflux-overpaint-final.webp;
     # Check: https://tinted-theming.github.io/tinted-gallery/

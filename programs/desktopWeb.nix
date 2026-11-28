@@ -1,7 +1,7 @@
-{pkgs, stable, ...}:{
+{pkgs, unstable, ...}:{
   environment.systemPackages = (with pkgs; [
       # web
-      firefox # AI website creator ad in settings menu 🚮
+      #firefox # AI website creator ad in settings menu 🚮
       mullvad-vpn
       mullvad-browser
       qbittorrent
@@ -11,9 +11,10 @@
       droidcam
 
       vscode
+      librewolf
   ])
-  ++ (with stable; [
-    librewolf # unstable unmaintained... 2026-06-26
-  ]);
+  #++ (with unstable; [
+  #])
+  ;
   
 }

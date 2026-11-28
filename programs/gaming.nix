@@ -1,4 +1,4 @@
-{ lib, config, pkgs, stable, ... }:
+{ lib, config, pkgs, unstable, ... }:
 {
   options = {
     gaming.enable = lib.mkEnableOption "Installs all gaming progs";
@@ -27,12 +27,13 @@
         runelite # runescape
         bolt-launcher # needed for runelite until jagex launcher works
         
-    ])
-    ++ (with stable; [
       itch
       lutris # now it's bloodie valkey
       dusklight # Zelda twilight princess recomp
-    ]);
+    ])
+    #++ (with unstable; [
+    #])
+    ;
 
     programs.obs-studio = {
       enable = true;
