@@ -9,6 +9,9 @@
       continuum
     ];
     extraConfig = ''
+      # reload conf
+      bind-key R source-file ~/.config/tmux/tmux.conf \; display "tmux.conf reloaded"
+
       # fix scrollwheel in LESS / man
       # https://github.com/tmux/tmux/issues/1320#issuecomment-381952082
       bind-key -T root WheelUpPane \
@@ -24,8 +27,10 @@
       "send -t= Down Down Down" "send -Mt="'
 
       # split to current dir
-      bind C-% split -c "#{pane_current_path}"
-      bind 'C-"' split -h -c "#{pane_current_path}"
+      bind-key '"' split-pane -c "#{pane_current_path}"
+      bind-key % split-pane -h -c "#{pane_current_path}"
+
+
 
       # no holes in window count
       set -g renumber-windows on
