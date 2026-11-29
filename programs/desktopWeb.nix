@@ -5,7 +5,6 @@
       mullvad-vpn
       mullvad-browser
       qbittorrent
-      discord
       brave
       megasync
       droidcam
@@ -13,8 +12,9 @@
       vscode
       librewolf
   ])
-  #++ (with unstable; [
-  #])
+  ++ (with unstable; [
+      discord
+  ])
   ;
   
 }
