@@ -2,7 +2,6 @@
   environment.systemPackages = (with pkgs; [
       # web
       #firefox # AI website creator ad in settings menu 🚮
-      mullvad-vpn
       mullvad-browser
       qbittorrent
       brave
@@ -14,6 +13,7 @@
   ])
   ++ (with unstable; [
       discord
+      mullvad-vpn
   ])
   ;
   
