@@ -1,4 +1,4 @@
-{pkgs, ...}:{
+{pkgs, unstable, ...}:{
   environment.systemPackages = (with pkgs; [
       # terminal emulators
       kitty 
@@ -19,7 +19,6 @@
       photoqt
       
       # music
-      tauon
       blanket # ambient sounds
 
       ## pdf
@@ -30,5 +29,8 @@
        
       # font display
       font-manager
+  ])
+  ++ (with unstable; [
+      tauon
   ]);
 }
