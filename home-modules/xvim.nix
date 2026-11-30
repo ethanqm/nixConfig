@@ -85,6 +85,14 @@ let
     nnoremap <silent> <C-up> :resize -3<CR>
     nnoremap <silent> <C-down> :resize +3<CR>
   '';
+  columnator = ''
+    function Column() range
+      let char = input('Align on which character?')
+      let command = "'<,'>!column -t -s" . l:char . " -o" . l:char
+      execute l:command
+    endfunction
+    vnoremap <silent> <leader>c :call Column()<CR>
+  '';
   filetree = ''
     "FILE TREE
     "" thanks:
@@ -234,6 +242,7 @@ in
     + windowBinds
     + vimLSP
     + filetree
+    + columnator
     ;
     plugins = with pkgs.vimPlugins; [ vim-lsp vim-lsp-settings ];
   };
@@ -248,6 +257,7 @@ in
     + sanskritBinds
     + windowBinds
     + filetree
+    + columnator
     #+ "colorscheme elflord"
     + nvimFirenvim
     ;
