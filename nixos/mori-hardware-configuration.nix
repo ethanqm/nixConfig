@@ -49,6 +49,7 @@
     rocmPackages.clr.icd
     rocmPackages.clr
     rocmPackages.rocm-runtime
+    mesa.opencl
   ];
   systemd.tmpfiles.rules = ["L+    /opt/rocm/hip   -    -    -     -    ${pkgs.rocmPackages.clr}"];
   environment.variables = { ROC_ENABLE_PRE_VEGA = "1"; };
