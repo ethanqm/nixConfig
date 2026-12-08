@@ -5,14 +5,13 @@
     jellyfin
     jellyfin-web
     jellyfin-ffmpeg
-    jellyfin-mpv-shim
     # client
     jellyfin-desktop
     jellyfin-rpc # discord rich presence
   ])
-  #++ (with stable; [
-  #])
-  ;
+  ++ (with unstable; [
+    jellyfin-mpv-shim
+  ]);
   
   services.jellyfin = {
     enable = true;
