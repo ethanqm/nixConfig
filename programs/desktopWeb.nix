@@ -13,7 +13,7 @@
   ])
   ++ (with unstable; [
       discord
-      mullvad-vpn
+      mullvad
   ])
   ;
   

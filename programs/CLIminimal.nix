@@ -42,7 +42,7 @@
       rarcrack # bruteforce?
       scrub # Gutmann file eraser
       foremost # file recovery
-      fscrypt-experimental #encrypt directories | not finished
+      fscrypt #encrypt directories 
       dpkg # deb file stuff
       exiftool mediainfo mkvtoolnix mkvtoolnix-cli
       transmission_4 # torrents

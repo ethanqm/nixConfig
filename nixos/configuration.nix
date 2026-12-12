@@ -143,7 +143,7 @@ services.displayManager.sddm.enable = true;
 
         home-manager = {
           extraSpecialArgs = { inherit inputs; };
-          backupFileExtension = "backup";
+          backupCommand = "${pkgs.trash-cli}/bin/trash"; #fuck it
           users = {
             "user" = import ../home.nix;
           };
@@ -174,7 +174,8 @@ services.displayManager.sddm.enable = true;
             vlc mpv 
             pear-desktop # youtube-music changed name for TM reasons
             
-            hakuneko # dl + read: manga + comic
+            # ancient electron version
+            #hakuneko # dl + read: manga + comic
 
             kiwix kiwix-tools # ZIM files - offline web browsing
 
@@ -187,7 +188,8 @@ services.displayManager.sddm.enable = true;
             blender
             ghidra-bin imhex
             #calibre # epub - added AI book covers >:(
-            zotero # citations
+            # insecure version of firefox - #TODO
+            #zotero # citations
             obsidian # note taking/viewing
             #logseq #foss obsidian # EOL electron 2026-06-12
 
@@ -227,7 +229,7 @@ services.displayManager.sddm.enable = true;
 
         services.mullvad-vpn = {
           enable = true;
-	        #gui.enable = true;
+	        gui.enable = true;
         };
         programs.hyprland = {
           enable = true;
