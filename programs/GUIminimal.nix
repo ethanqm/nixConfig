@@ -23,6 +23,8 @@
 
       ## pdf
       kdePackages.okular
+      # comics manga
+      yacreader
 
       # math
       qalculate-gtk

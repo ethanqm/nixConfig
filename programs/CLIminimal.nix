@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{pkgs, unstable, ...}: {
   environment.systemPackages = (with pkgs; [
       vim neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
       tmux # terminal multiplexer
@@ -27,7 +27,9 @@
       ffmpeg # media converter
       yt-dlp # youtube downloader
       tree   # show directory tree
+      
       nix-tree # show nix profile and dependencies structure
+
       file # file type
       lf #file tui
       ranger # ${pkg.ranger}/share/doc/ranger/config/scope.sh is nice but broken in lf
@@ -65,5 +67,8 @@
 
       qrcp # send files over wifi by scanning QR code
       qrrs # terminal QR code
+      ])
+      ++ (with unstable; [
+      rom # pretty nix builds
       ]);
 }
