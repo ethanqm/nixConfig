@@ -32,6 +32,13 @@ PROMPT_COMMAND=exitprompt
 
       eval "$(fzf --bash)"
 
+    source /nix/store/bp9d51xfh6rm7s3ccy9iipfgm0qswcjd-scripts/*.sh
+    
+    # lichii preserve built shaders
+    export __GL_SHADER_DISK_CACHE=1
+    export __GL_SHADER_DISK_CACHE_SIZE=10737418240
+    export __GL_SHADER_DISK_CACHE_PATH="$HOME/.cache/nvidia/GLCache"
+
 
 # Commands that should be applied only for interactive shells.
 [[ $- == *i* ]] || return
@@ -72,7 +79,7 @@ alias -- v=nvim
 alias -- vimdiff='nvim -d'
 
 if [[ ! -v BASH_COMPLETION_VERSINFO ]]; then
-  . "/nix/store/ddx31zimy1garpjwvwy800l5kxf0jms9-bash-completion-2.18.0/etc/profile.d/bash_completion.sh"
+  . "/nix/store/a8mxq21a6bmr8angw1l9b2p9pjk41jp3-bash-completion-2.18.0/etc/profile.d/bash_completion.sh"
 fi
 
 if test -n "$KITTY_INSTALLATION_DIR"; then

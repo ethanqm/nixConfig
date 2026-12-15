@@ -8,6 +8,7 @@
     ./home-modules/lf.nix
     ./home-modules/xdg.nix
     ./home-modules/tmux.nix
+    ./home-modules/tempfixes.nix
     ./home-modules/git.nix
     ./home-modules/kitty.nix
     ./home-modules/shell.nix

@@ -1,8 +1,8 @@
-package.path = "/nix/store/1xxk4407nkicxp7g43w9z67495sfb5f7-luajit-2.1.1774638290-env/share/lua/5.1/?.lua;/nix/store/1xxk4407nkicxp7g43w9z67495sfb5f7-luajit-2.1.1774638290-env/share/lua/5.1/?/init.lua".. ";" .. package.path
-package.cpath = "/nix/store/1xxk4407nkicxp7g43w9z67495sfb5f7-luajit-2.1.1774638290-env/lib/lua/5.1/?.so".. ";" .. package.cpath
+package.path = "/nix/store/29sby2cjv1v8pd6ddnfs0ygxj6mzhdm8-luajit-2.1.1791890110-env/share/lua/5.1/?.lua;/nix/store/29sby2cjv1v8pd6ddnfs0ygxj6mzhdm8-luajit-2.1.1791890110-env/share/lua/5.1/?/init.lua".. ";" .. package.path
+package.cpath = "/nix/store/29sby2cjv1v8pd6ddnfs0ygxj6mzhdm8-luajit-2.1.1791890110-env/lib/lua/5.1/?.so".. ";" .. package.cpath
 
 vim.g.loaded_node_provider=0;vim.g.loaded_perl_provider=0;vim.g.loaded_ruby_provider=0;vim.g.loaded_python3_provider=0
-vim.cmd.source "/nix/store/l8d16qxsi5s8q55zwlva0yk0r0szrc0a-init.vim"
+vim.cmd.source "/nix/store/vbkx0r1cjghghqxdcmybv24jx164i66z-init.vim"
 
 --LUA!
    --[[asm       ]] vim.lsp.enable('asm-lsp')
@@ -13,6 +13,7 @@ vim.cmd.source "/nix/store/l8d16qxsi5s8q55zwlva0yk0r0szrc0a-init.vim"
    --[[zig       ]] vim.lsp.enable('zls')
 
    vim.opt.signcolumn="number" -- put icons in number column
+   vim.o.autocomplete = true
 local cmp = require('cmp')
 local cmp_select = {behavior = cmp.SelectBehavior.Select}
 
@@ -22,6 +23,7 @@ cmp.setup({
     ['<C-n>'] = cmp.mapping.select_next_item(cmp_select),
     ['<C-y>'] = cmp.mapping.confirm({ select = true }),
     ['<CR>'] = cmp.mapping.confirm({ select = true }),
+    ['<C-CR>'] = cmp.mapping.confirm({ select = true }),
     ["<C-Space>"] = cmp.mapping.complete(),
     ['<Tab>'] = nil,
     ['<S-Tab>'] = nil

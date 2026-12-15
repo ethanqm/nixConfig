@@ -30,7 +30,8 @@
       bind-key '"' split-pane -c "#{pane_current_path}"
       bind-key % split-pane -h -c "#{pane_current_path}"
 
-
+      # vi mode for copy-mode
+      set-window-option -g mode-keys vi
 
       # no holes in window count
       set -g renumber-windows on
