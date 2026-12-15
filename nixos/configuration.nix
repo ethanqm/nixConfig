@@ -197,8 +197,6 @@ services.displayManager.sddm.enable = true;
             boinc
             godot
 
-            # stylix brokey? 2026-11-28 20:55:49
-            regreet # fixy?
             ])
 #            ++
 #            (with unstable; [ 

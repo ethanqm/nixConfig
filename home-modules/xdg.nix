@@ -178,11 +178,6 @@ in
         type = "Application";
         mimeType = mime.text;
       };
-      hakuneko = {
-        name = "Hakuneko [temp fix]";
-        type = "Application";
-        exec = "hakuneko --no-sandbox"; # fix crash on launch 07 Dec 2025
-      };
     };
   };
 }
