@@ -12,9 +12,9 @@
     # run programs with a mess of flags to fix issues
     # could use aliases, but better for GUIs
     desktopEntries = (builtins.mapAttrs 
-      # just add application type to everything
+      # default type to application
       # define only name and exec
-      (name: set: set // {type = "Application";}) 
+      (name: set: {type = "Application";} // set ) 
       {
         # 2025-12-07
         # fix crash on launch
