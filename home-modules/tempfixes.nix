@@ -11,10 +11,10 @@
     enable = true;
     # run programs with a mess of flags to fix issues
     # could use aliases, but better for GUIs
-    desktopEntries = 
+    desktopEntries = (builtins.mapAttrs 
       # just add application type to everything
       # define only name and exec
-      (builtins.mapAttrs (name: set: set // {type = "Application";}) 
+      (name: set: set // {type = "Application";}) 
       {
         # 2025-12-07
         # fix crash on launch
@@ -28,6 +28,7 @@
         
         # 2026-12-04
         # youtube + librewolf timespoof = Something went wrong in ~60s
+        # https://bugzilla.mozilla.org/show_bug.cgi?id=2101361#c9
         # mpv looks like a bot, so use cookies and sleep
         mpv-yt = {
           name = "mpv youtube";
@@ -37,7 +38,7 @@
               +",sleep-interval=11"
               +",max-sleep-interval=17"
               +",retry-sleep=fragment:exp=1:23"
-              +",cookies=/home/user/Desktop/cookies.txt" # from browser extension
+              +",cookies=/home/user/Desktop/cookies.txt" # from browser addon
               +",concurrent-fragments=1"
           ;
         };
