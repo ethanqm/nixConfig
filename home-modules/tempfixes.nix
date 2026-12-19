@@ -9,33 +9,40 @@
 
   xdg = {
     enable = true;
-    desktopEntries = {
+    # run programs with a mess of flags to fix issues
+    # could use aliases, but better for GUIs
+    desktopEntries = 
+      # just add application type to everything
+      # define only name and exec
+      (builtins.mapAttrs (name: set: set // {type = "Application";}) 
+      {
+        # 2025-12-07
+        # fix crash on launch
+        # caused by old electron version, now insecure anyway
+        # workaround since late 2023:
+        # https://github.com/manga-download/hakuneko/issues/6455
+        hakuneko = {
+          name = "Hakuneko [temp fix]";
+          exec = "hakuneko --no-sandbox";
+        };
+        
+        # 2026-12-04
+        # youtube + librewolf timespoof = Something went wrong in ~60s
+        # mpv looks like a bot, so use cookies and sleep
+        mpv-yt = {
+          name = "mpv youtube";
+          exec = "mpv --force-window --idle "
+            +"--ytdl-raw-options="
+              +"sleep-requests=0.71"
+              +",sleep-interval=11"
+              +",max-sleep-interval=17"
+              +",retry-sleep=fragment:exp=1:23"
+              +",cookies=/home/user/Desktop/cookies.txt" # from browser extension
+              +",concurrent-fragments=1"
+          ;
+        };
 
-      # 2025-12-07
-      # fix crash on launch
-      # caused by old electron version, now insecure anyway
-      hakuneko = {
-        name = "Hakuneko [temp fix]";
-        type = "Application";
-        exec = "hakuneko --no-sandbox";
-      };
-      
-      # 2026-12-04
-      # youtube + librewolf timespoof = Something went wrong in ~60s
-      # mpv looks like a bot, so use cookies and sleep
-      mpv-yt = {
-        name = "mpv youtube";
-        type = "Application";
-        exec = "mpv --force-window --idle "+
-          "--ytdl-raw-options="+
-            "sleep-requests=0.71,"+
-            "sleep-interval=11,"+
-            "max-sleep-interval=17,"+
-            "retry-sleep=fragment:exp=1:23,"+
-            "cookies=/home/user/Desktop/cookies.txt,"+
-            "concurrent-fragments=1"
-        ;
-      };
-    };
+      }
+    );
   };
 }
