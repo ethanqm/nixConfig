@@ -1,8 +1,8 @@
-{pkgs, ...}:
+{pkgs,lib, ...}:
 {
   #following https://chrastecky.dev/gaming/persistent-packages-on-steam-deck-using-nix
-  home.username = "deck";
-  home.homeDirectory = "/home/deck";
+  home.username = lib.mkOverride 80 "deck";
+  home.homeDirectory = lib.mkOverride 80 "/home/deck";
 
   targets.genericLinux.enable = true;
 
@@ -19,7 +19,7 @@
     '';
   };
 
-  home.stateVersion = "25.11"; # don't change this even if you upgrade your channel in the future, this should stay the same as the version you first installed nix on
+  home.stateVersion = "26.05"; # Please read the comment before changing.
 
   programs.home-manager.enable = true;
 

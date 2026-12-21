@@ -105,11 +105,11 @@
     homeConfigurations = {
       #steam deck
       deck = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
+        pkgs = import nixpkgs {system = "x86_64-linux"; };
         modules = [ 
           #stylix.nixosModules.stylix
           #./stylix.nix
-          #./home.nix
+          ./home.nix
           ./hosts/steamdeck.nix
         ];
       };
